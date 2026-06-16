@@ -8,6 +8,7 @@
 
 #include <list>
 #include <map>
+#include <mutex>
 #include <thread>
 #include <stdint.h>
 
@@ -171,6 +172,7 @@ private:
 	void sendParametersToZones();
 	
 	std::vector< Zone > mZones;
+	std::mutex mZonesMutex;
 	ml::Matrix mZoneIndexMap;
 	
 	bool mOutputEnabled;

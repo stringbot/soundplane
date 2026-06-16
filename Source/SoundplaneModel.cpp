@@ -637,6 +637,7 @@ void SoundplaneModel::outputTouches(TouchArray touches, time_point<system_clock>
 //
 void SoundplaneModel::sendTouchesToZones(TouchArray touches)
 {
+	std::lock_guard<std::mutex> lock(mZonesMutex);
 	// const int maxTouches = getFloatProperty("max_touches");
 	const float hysteresis = getFloatProperty("hysteresis");
 	
@@ -762,6 +763,7 @@ void SoundplaneModel::dumpOutputsByZone()
 
 void SoundplaneModel::sendFrameToOutputs(time_point<system_clock> now)
 {
+	std::lock_guard<std::mutex> lock(mZonesMutex);
 	beginOutputFrame(now);
 	
 	// send messages to outputs about each zone
@@ -1072,6 +1074,7 @@ void SoundplaneModel::clearZones()
 
 void SoundplaneModel::loadZonesFromString(const std::string& zoneStr)
 {
+	std::lock_guard<std::mutex> lock(mZonesMutex);
 	clearZones();
 	cJSON* root = cJSON_Parse(zoneStr.c_str());
 	if(!root)
